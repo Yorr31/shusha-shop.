@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shusha Shop — Изделия ручной работы</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* Окно браузера не должно обрезать диалог */
+        .hero-section { overflow: visible; }
+
+        /* ========== ДИАЛОГ ШУШИ В СТИЛЕ WINDOWS XP ========== */
+        .shusha-talk {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .shusha-talk:hover .hero-logo,
+        .shusha-talk:focus .hero-logo {
+            transform: translateY(-4px);
+        }
+
+        .xp-dialog {
+            position: absolute;
+            top: 6%;
+            right: calc(100% - 22px);      /* слева от персонажа */
+            width: 310px;
+            z-index: 5;
+            text-align: left;
+            font-family: "Press Start 2P", "Courier New", monospace;
+            background:
+                repeating-linear-gradient(45deg, rgba(232,176,184,0.14) 0 6px, rgba(255,255,255,0) 6px 12px),
+                #FFF6F7;
+            border: 3px solid #C96A7A;
+            border-radius: 9px 9px 0 0;
+            box-shadow: 5px 5px 0 #E8B0B8, 5px 5px 0 2px #C96A7A;
+            /* скрыто, пока нет наведения */
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.85);
+            transform-origin: right center;
+            transition: opacity 0.12s steps(3), transform 0.12s steps(3), visibility 0s 0.12s;
+            pointer-events: none;
+        }
+
+        .shusha-talk:hover .xp-dialog,
+        .shusha-talk:focus .xp-dialog {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            transition-delay: 0s;
+        }
+
+        /* «хвостик» реплики, указывает на Шушу */
+        .xp-dialog::after {
+            content: "";
+            position: absolute;
+            right: -17px;
+            top: 52px;
+            border-left: 14px solid #C96A7A;
+            border-top: 9px solid transparent;
+            border-bottom: 9px solid transparent;
+        }
+
+        /* Синяя полоса заголовка (Luna) */
+        .xp-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 5px 5px 8px;
+            font-size: 9px;
+            line-height: 1.3;
+            color: #fff;
+            text-shadow: 1px 1px 0 #8B3A4A;
+            background: linear-gradient(180deg,
+                #F7B9C4 0%, #E58A9A 12%, #DB7F8E 50%, #C96A7A 55%, #D98494 100%);
+            border-bottom: 2px solid #A84A5C;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+            border-radius: 5px 5px 0 0;
+        }
+
+        .xp-close {
+            flex: none;
+            width: 18px;
+            height: 18px;
+            line-height: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #fff;
+            text-shadow: none;
+            background: linear-gradient(180deg, #FFD3DA 0%, #E58A9A 50%, #C45C6F 100%);
+            border-color: #fff;
+            border: 1px solid #fff;
+            border-radius: 3px;
+        }
+
+        .xp-body {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 14px 12px 10px;
+        }
+
+        .xp-icon {
+            flex: none;
+            width: 28px;
+            height: 28px;
+            line-height: 28px;
+            text-align: center;
+            font-size: 14px;
+            color: #fff;
+            background: radial-gradient(circle at 35% 30%, #FFD3DA 0%, #DB7F8E 70%);
+            border: 2px solid #fff;
+            border-radius: 50%;
+            text-shadow: 1px 1px 0 #8B3A4A;
+            box-shadow: 0 0 0 1px #A84A5C;
+        }
+
+        .xp-body p {
+            margin: 0;
+            font-size: 9px;
+            line-height: 1.8;
+            color: #604D53;
+        }
+
+        .xp-actions {
+            text-align: right;
+            padding: 0 12px 12px;
+        }
+
+        .xp-ok {
+            display: inline-block;
+            min-width: 72px;
+            padding: 6px 0;
+            text-align: center;
+            font-size: 9px;
+            color: #604D53;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFECEE 85%, #F0C4CB 100%);
+            border: 2px solid #C96A7A;
+            border-radius: 6px;
+            box-shadow: 0 3px 0 #D5A0A8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Shusha Shop">
+                Shusha Shop
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">О нас</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content">
+                    <h1 class="hero-title">Милые изделия<br>ручной работы</h1>
+                    <p class="hero-subtitle">Уникальные брелоки, фигурки и декоративные штучки, сделанные с любовью </p>
+                    <a href="catalog.html" class="btn btn-main btn-lg">Смотреть каталог</a>
+                </div>
+                <div class="col-lg-5 text-center d-none d-lg-block">
+                    <div class="shusha-talk" tabindex="0">
+                        <img src="images/logo.png" alt="Shusha" class="hero-logo">
+
+                        <!-- Окошко диалога в стиле Windows XP (появляется при наведении) -->
+                        <div class="xp-dialog" role="tooltip">
+                            <div class="xp-title">
+                                <span>Сообщение от Шуши</span>
+                                <span class="xp-close">&times;</span>
+                            </div>
+                            <div class="xp-body">
+                                <span class="xp-icon">i</span>
+                                <p>Привет! Я Шуша, и это мой магазин! Загляни в каталог и посмотри, что у меня есть!</p>
+                            </div>
+                            <div class="xp-actions">
+                                <span class="xp-ok">OK</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Преимущества -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi-hand-thumbs-up-fill"></i></div>
+                        <h5>Ручная работа</h5>
+                        <p class="mb-0 text-muted small">Каждое изделие создаётся вручную с вниманием к деталям</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-stars"></i></div>
+                        <h5>Уникальность</h5>
+                        <p class="mb-0 text-muted small">Не найдёте двух одинаковых — всё в единственном экземпляре</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-gift"></i></div>
+                        <h5>Идеальный подарок</h5>
+                        <p class="mb-0 text-muted small">Милые вещицы, которые поднимут настроение</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Популярные товары -->
+    <section class="py-5" style="background: #FDF6F6;">
+        <div class="container">
+            <h2 class="section-title text-center">Популярные изделия</h2>
+            <p class="section-subtitle text-center">Выбирай то, что нравится</p>
+            
+            <div class="row g-4">
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card product-card">
+                        <img src="images/pixel-char.jpg" class="card-img-top" alt="Курочка">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Курочка</h5>
+                            <p class="card-text small">Брелок в виде курочки из игры Stardew Valley</p>
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <span class="price">250 ₽</span>
+                                <a href="product.html?id=1" class="btn btn-sm btn-outline-soft">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card product-card">
+                        <img src="images/sword.jpg" class="card-img-top" alt="Кулон русалки">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Кулон русалки</h5>
+                            <p class="card-text small">Брелок в виде кулона русалки из игры Stardew Valley</p>
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <span class="price">250 ₽</span>
+                                <a href="product.html?id=2" class="btn btn-sm btn-outline-soft">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card product-card">
+                        <img src="images/espeon.jpg" class="card-img-top" alt="Эспеон">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Эспеон брелок</h5>
+                            <p class="card-text small">Брелок с маленьким покемоном из полимерной глины</p>
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <span class="price">350 ₽</span>
+                                <a href="product.html?id=3" class="btn btn-sm btn-outline-soft">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card product-card">
+                        <img src="images/octopus.jpg" class="card-img-top" alt="Осьминог">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Осьминог в бассейне</h5>
+                            <p class="card-text small">Декоративная фигурка</p>
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <span class="price">500 ₽</span>
+                                <a href="product.html?id=4" class="btn btn-sm btn-outline-soft">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="catalog.html" class="btn btn-main btn-lg">Весь каталог</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-1 fw-semibold">© 2026 Shusha Shop</p>
+            <p class="mb-0 small opacity-75">Изделия ручной работы • Сайт создан в учебных целях</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

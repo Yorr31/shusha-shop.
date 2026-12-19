@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар — Shusha Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Shusha Shop">
+                Shusha Shop
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">О нас</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+                <li class="breadcrumb-item"><a href="catalog.html">Каталог</a></li>
+                <li class="breadcrumb-item active" id="product-name-crumb">Товар</li>
+            </ol>
+        </nav>
+
+        <div class="row g-5 align-items-center">
+            <div class="col-md-6">
+                <div style="background: linear-gradient(180deg, #FDF6F6, #F8F0F0); border-radius: 24px; padding: 24px;">
+                    <img id="product-img" src="images/pixel-char.jpg" class="img-fluid" alt="Товар" style="max-height: 420px; object-fit: contain; width: 100%;">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h1 id="product-title" class="section-title mb-3">Курочка</h1>
+                <p class="price display-6 mb-4" id="product-price">250 ₽</p>
+                <p id="product-description" class="lead" style="color: var(--cool-steel);">
+                    Брелок в виде курочки из игры Stardew Valley. Ручная работа из полимерной глины.
+                </p>
+                <ul class="list-unstyled mb-4">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: var(--old-rose);"></i>Ручная работа</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: var(--old-rose);"></i>Единственный экземпляр</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: var(--old-rose);"></i>Готов к использованию</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="contacts.html" class="btn btn-main btn-lg">
+                        <i class="bi bi-envelope me-2"></i>Заказать
+                    </a>
+                    <a href="catalog.html" class="btn btn-outline-soft btn-lg">Назад в каталог</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-1 fw-semibold">© 2026 Shusha Shop</p>
+            <p class="mb-0 small opacity-75">Изделия ручной работы • Сайт создан в учебных целях</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const products = {
+            1: {
+                title: "Курочка",
+                price: "250 ₽",
+                img: "images/pixel-char.jpg",
+                desc: "Брелок в виде курочки из игры Stardew Valley. Ручная работа из полимерной глины. Яркие цвета и аккуратная роспись."
+            },
+            2: {
+                title: "Кулон русалки",
+                price: "250 ₽",
+                img: "images/sword.jpg",
+                desc: "Брелок в виде кулона русалки из игры Stardew Valley. Глянцевое покрытие, металлическая цепочка."
+            },
+            3: {
+                title: "Эспеон брелок",
+                price: "350 ₽",
+                img: "images/espeon.jpg",
+                desc: "Брелок с маленьким покемоном из полимерной глины, покеболом и декоративными бусинами. Ручная сборка."
+            },
+            4: {
+                title: "Осьминог в бассейне",
+                price: "500 ₽",
+                img: "images/octopus.jpg",
+                desc: "Декоративная фигурка красного осьминога в синем бассейне. Можно использовать как подставку или просто украшение."
+            },
+            5: {
+                title: "Брелок",
+                price: "350 ₽",
+                img: "images/dachshund.jpg",
+                desc: "Весёлый составной брелок из полимерной глины: такса, миньон, кружка, красное сердечко и жемчужные бусины. Отличный подарок!"
+            },
+            6: {
+                title: "Хэллоуинская тыква",
+                price: "400 ₽",
+                img: "images/pumpkin.jpg",
+                desc: "Классическая тыква-фонарик ручной работы. Можно использовать как декор или маленький светильник."
+            },
+            7: {
+                title: "Лапрас",
+                price: "500 ₽",
+                img: "images/lapras.jpg",
+                desc: "Милая фигурка покемона Лапрас. Аккуратная роспись, устойчивая поза. Отличный подарок фанату."
+            },
+            8: {
+                title: "Лягушка",
+                price: "550 ₽",
+                img: "images/frog.jpg",
+                desc: "Декоративная шкатулка в виде лягушки с кувшинкой на крышке. Можно хранить украшения."
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id') || '1';
+        const product = products[id] || products[1];
+
+        document.getElementById('product-title').textContent = product.title;
+        document.getElementById('product-price').textContent = product.price;
+        document.getElementById('product-img').src = product.img;
+        document.getElementById('product-img').alt = product.title;
+        document.getElementById('product-description').textContent = product.desc;
+        document.getElementById('product-name-crumb').textContent = product.title;
+        document.title = product.title + " — Shusha Shop";
+    </script>
+</body>
+</html>

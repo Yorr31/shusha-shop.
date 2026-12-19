@@ -1,0 +1,546 @@
+/* ============================================
+   Shusha Shop — 2000s style + sparkle stars
+   ============================================ */
+
+/* Тонкие «рукописные» шрифты с кириллицей */
+@import url('https://fonts.googleapis.com/css2?family=Bad+Script&family=Caveat:wght@400;500;600;700&display=swap&subset=cyrillic');
+
+:root {
+    --soft-blush: #FFDBDA;
+    --old-rose: #DB7F8E;
+    --pale-slate: #D5C5C8;
+    --cool-steel: #85777d;   /* темнее, чтобы тонкий шрифт читался */
+    --taupe-grey: #604D53;
+    --pink-dark: #C45C6F;
+
+    --font-hand: "Bad Script", "Marck Script", "Segoe Script", cursive;
+    --font-body: "Caveat", "Bad Script", "Comic Sans MS", cursive;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1.28rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--taupe-grey);
+    background-color: #ffffff;
+    background-image: url('https://media.tenor.com/0p-fzJvg_zkAAAAm/pink-stars-pink.webp');
+    background-repeat: repeat;
+    background-size: 300px;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand, .nav-link, .btn, .breadcrumb {
+    font-family: var(--font-hand);
+    font-weight: 400 !important;   /* у Bad Script одно начертание — без «фальшивого» жирного */
+}
+
+/* ========== ПОДЛОЖКА ПОД ТЕКСТ (чтобы не сливался с фоном) ========== */
+/* Все основные блоки страниц: about, catalog, contacts, product */
+body > .container {
+    background: rgba(255, 255, 255, 0.90);
+    border: 3px solid #E8B0B8;
+    outline: 2px dashed #F3C9D0;
+    outline-offset: -9px;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.9);
+    margin: 24px auto;
+    padding: 2.2rem 2.2rem !important;
+}
+
+/* Заголовки и текст на главной (вне панелей) — белое «свечение» */
+.section-title,
+.section-subtitle,
+.hero-title {
+    text-shadow:
+        0 0 3px #fff, 0 0 6px #fff,
+        1px 1px 0 rgba(255,255,255,0.9);
+}
+
+/* ========== НАВИГАЦИЯ ========== */
+.navbar {
+    background: linear-gradient(180deg, #E89AA8 0%, var(--old-rose) 50%, #C96A7A 100%) !important;
+    border-bottom: 3px solid #A84A5C;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.35);
+    padding: 0.5rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    color: white !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-brand img {
+    height: 40px;
+    width: 40px;
+    border-radius: 8px;
+    border: 2px solid white;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+}
+
+.nav-link {
+    color: white !important;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.25);
+    padding: 0.4rem 0.85rem !important;
+    border-radius: 8px;
+    margin: 0 2px;
+    font-size: 1.1rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255,255,255,0.22);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.12);
+    text-decoration: none;
+}
+
+/* ========== HERO ========== */
+/* Главное «окно браузера» в стиле Windows 98 / Internet Explorer.
+   Отличается от розовых окошек товаров: острые углы, объёмная рамка,
+   тёмный градиент заголовка, строка адреса */
+.hero-section {
+    position: relative;
+    /* ВСТАВЬ СВОЮ КАРТИНКУ: положи файл в папку images/ и поменяй имя ниже.
+       Если картинки нет или она не загрузилась — будет розовый цвет. */
+    background:
+        url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQu1d8it9tnoYMn5hr3xjaM01yJvSMVbNNON057Cy9EjQ&s=10') center / cover no-repeat,
+        #FFE0E4;
+    border: 3px solid;
+    border-color: #ffffff #8d7a80 #8d7a80 #ffffff;   /* «выпуклая» рамка */
+    border-radius: 0;
+    margin: 22px auto;
+    max-width: 1100px;
+    box-shadow: 0 0 0 1px #604D53, 7px 7px 0 rgba(96,77,83,0.35);
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Заголовок окна */
+.hero-section::before {
+    content: "\273F  Shusha Shop \2014  Добро пожаловать!";
+    display: block;
+    padding: 4px 10px;
+    font-family: var(--font-hand);
+    font-size: 1rem;
+    color: #fff;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.35);
+    background: linear-gradient(90deg, #604D53 0%, #A5707D 60%, #DB7F8E 100%);
+}
+
+/* Кнопки окна */
+.hero-section::after {
+    content: "_ \25A1 \2715";
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    padding: 0 6px;
+    font-size: 0.85rem;
+    letter-spacing: 5px;
+    color: #604D53;
+    background: #EADCDF;
+    border: 2px solid;
+    border-color: #fff #8d7a80 #8d7a80 #fff;
+    pointer-events: none;
+}
+
+.hero-section > .container {
+    padding: 0;
+    max-width: none;
+}
+
+/* Строка адреса */
+.hero-section > .container::before {
+    content: "Адрес:   http://www.shusha-shop.ru/   \2665";
+    display: block;
+    padding: 4px 12px;
+    font-size: 1.05rem;
+    color: var(--taupe-grey);
+    background: #EADCDF;
+    border-bottom: 2px solid #C9B5B9;
+    box-shadow: inset 0 1px 0 #fff;
+}
+
+.hero-section .row {
+    margin: 0;
+    padding: 2rem 2rem 2.2rem;
+}
+
+.hero-title {
+    font-size: 2.7rem;
+    color: var(--taupe-grey);
+    margin-bottom: 0.55rem;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.45rem;
+    color: var(--taupe-grey);
+    margin-bottom: 1.5rem;
+    max-width: 460px;
+}
+
+.hero-logo {
+    max-width: 250px;
+    width: 100%;
+    height: auto;
+    background: transparent !important;
+    border-radius: 0 !important;
+    position: relative;
+    z-index: 2;                 /* иконка поверх фона */
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.18));
+}
+
+/* ========== ШИНШИЛЛА БЕЗ РАМКИ ========== */
+/* Без рамки, без фона: белый фон картинки «растворяется»,
+   вокруг — мягкое белое свечение, как у наклейки */
+.mascot {
+    display: inline-block;
+    padding: 18px;
+    background: radial-gradient(ellipse at center,
+                rgba(255,255,255,0.95) 0%,
+                rgba(255,255,255,0.85) 45%,
+                rgba(255,255,255,0) 72%);
+}
+
+.about-img {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 6px 10px rgba(96,77,83,0.25));
+}
+
+/* ========== КНОПКИ ========== */
+.btn-main {
+    background: linear-gradient(180deg, #F0A8B4 0%, var(--old-rose) 48%, #C45C6F 100%);
+    border: 2px solid #A84A5C;
+    color: white !important;
+    padding: 0.55rem 1.7rem;
+    border-radius: 11px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.28);
+    box-shadow: 0 4px 0 #8B3A4A, 0 6px 12px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.4);
+    transition: all 0.15s;
+    position: relative;
+    top: 0;
+}
+
+.btn-main:hover {
+    background: linear-gradient(180deg, #F5B5C0 0%, #E0909E 48%, #D06A7A 100%);
+    color: white !important;
+    top: 2px;
+    box-shadow: 0 2px 0 #8B3A4A, 0 3px 8px rgba(0,0,0,0.18);
+}
+
+.btn-outline-soft {
+    background: linear-gradient(180deg, #ffffff 0%, #FFECEE 100%);
+    border: 2px solid var(--old-rose);
+    color: var(--pink-dark) !important;
+    padding: 0.4rem 1.2rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 0 #D5A0A8, 0 4px 8px rgba(0,0,0,0.08);
+    transition: all 0.15s;
+    position: relative;
+    top: 0;
+}
+
+.btn-outline-soft:hover {
+    background: linear-gradient(180deg, #FFF8F8 0%, #FFD8DE 100%);
+    top: 2px;
+    box-shadow: 0 1px 0 #D5A0A8;
+}
+
+/* ========== КАРТОЧКИ ТОВАРОВ — «окошко» в стиле 2000-х ========== */
+.product-card {
+    position: relative;
+    background:
+        repeating-linear-gradient(45deg, rgba(232,176,184,0.10) 0 6px, rgba(255,255,255,0) 6px 12px),
+        #FFFBFB;
+    border: 3px solid #C96A7A;
+    border-radius: 10px 10px 6px 6px;
+    overflow: hidden;
+    /* жёсткая «ретро»-тень вместо мягкой */
+    box-shadow: 5px 5px 0 #E8B0B8, 5px 5px 0 2px #C96A7A;
+    transition: transform 0.2s, box-shadow 0.2s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Строка заголовка окна */
+.product-card::before {
+    content: "\2665  handmade.exe";
+    display: block;
+    padding: 3px 10px;
+    font-family: var(--font-hand);
+    font-size: 0.85rem;
+    color: #fff;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.35);
+    background: linear-gradient(180deg, #F7B9C4 0%, #E58A9A 45%, #C96A7A 55%, #D98494 100%);
+    border-bottom: 2px solid #A84A5C;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+/* Кнопки окна: _ □ × */
+.product-card::after {
+    content: "_  \25A1  \2715";
+    position: absolute;
+    top: 3px;
+    right: 8px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.4);
+    pointer-events: none;
+}
+
+.product-card:hover {
+    transform: translate(-2px, -4px);
+    box-shadow: 8px 9px 0 #F0C4CB, 8px 9px 0 2px #A84A5C;
+}
+
+.product-card .card-img-top {
+    width: calc(100% - 20px);
+    height: 210px;
+    margin: 10px 10px 0;
+    object-fit: contain;
+    object-position: center;
+    background: linear-gradient(180deg, #FFF5F5 0%, #FFE8E8 100%);
+    padding: 8px;
+    border: 2px inset #E8B0B8;      /* «вдавленная» рамка, как в старых интерфейсах */
+    border-radius: 4px;
+}
+
+.product-card .card-body {
+    padding: 0.7rem 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-card .card-title {
+    font-size: 1.15rem;
+    color: var(--taupe-grey);
+    margin-bottom: 0.3rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 2px dotted #E8B0B8;
+}
+
+.product-card .card-text {
+    font-size: 1.1rem;
+    color: var(--cool-steel);
+    margin-bottom: 0.7rem;
+    line-height: 1.2;
+}
+
+/* Цена — глянцевая «таблетка» */
+.price {
+    display: inline-block;
+    font-family: var(--font-hand);
+    font-weight: 400;
+    color: #fff;
+    font-size: 1.05rem;
+    padding: 2px 12px;
+    border-radius: 20px;
+    border: 2px solid #A84A5C;
+    background: linear-gradient(180deg, #F5A9B6 0%, #DB7F8E 50%, #C45C6F 51%, #D8808F 100%);
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+    box-shadow: 0 2px 0 #8B3A4A, inset 0 1px 0 rgba(255,255,255,0.5);
+    white-space: nowrap;
+}
+
+/* Лёгкий «скрапбук»: карточки чуть наклонены */
+.row > div:nth-child(odd) > .product-card  { transform: rotate(-0.7deg); }
+.row > div:nth-child(even) > .product-card { transform: rotate(0.7deg); }
+.row > div > .product-card:hover           { transform: rotate(0deg) translate(-2px, -4px); }
+
+/* ========== СЕКЦИИ ========== */
+.section-title {
+    color: var(--taupe-grey);
+    margin-bottom: 0.4rem;
+}
+
+.section-subtitle {
+    color: var(--taupe-grey);
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+}
+
+/* «Диалоговые окна» Windows 98 — не похожи на розовые окошки товаров */
+.feature-card {
+    position: relative;
+    background: #F6ECEE;
+    border: 2px solid;
+    border-color: #ffffff #8d7a80 #8d7a80 #ffffff;
+    border-radius: 0;
+    padding: 0 0 1.3rem;
+    text-align: center;
+    box-shadow: 0 0 0 1px #604D53, 5px 5px 0 rgba(96,77,83,0.35);
+    height: 100%;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: "\2714  Готово.txt";
+    display: block;
+    text-align: left;
+    padding: 3px 10px;
+    font-family: var(--font-hand);
+    font-size: 0.95rem;
+    color: #fff;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.35);
+    background: linear-gradient(90deg, #604D53 0%, #A5707D 65%, #DB7F8E 100%);
+}
+
+.col-md-4:nth-child(2) .feature-card::before { content: "\2605  Уникально.dll"; }
+.col-md-4:nth-child(3) .feature-card::before { content: "\2709  Подарок.gif"; }
+
+.feature-card::after {
+    content: "\2715";
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    width: 20px;
+    height: 18px;
+    line-height: 14px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #604D53;
+    background: #EADCDF;
+    border: 2px solid;
+    border-color: #fff #8d7a80 #8d7a80 #fff;
+    pointer-events: none;
+}
+
+.feature-card h5 {
+    font-size: 1.25rem;
+    padding: 0 1rem;
+}
+
+.feature-card p {
+    padding: 0 1.1rem;
+}
+
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(180deg, #FFDBDA 0%, #F0A0AD 100%);
+    border: 2px solid #E89AA8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.3rem auto 0.9rem;
+    font-size: 1.4rem;
+    color: var(--pink-dark);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+/* Блок «Популярные изделия» на главной: полупрозрачная подложка вместо глухой заливки */
+section[style*="FDF6F6"] {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border-top: 3px solid #E8B0B8;
+    border-bottom: 3px solid #E8B0B8;
+}
+
+/* ========== О НАС / КОНТАКТЫ ========== */
+.contact-card {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F5 100%);
+    border: 3px solid #E8B0B8;
+    border-radius: 14px;
+    padding: 1.7rem;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.09);
+    height: 100%;
+}
+
+.form-control {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    border-radius: 9px;
+    border: 2px solid #E0B0B8;
+    padding: 0.5rem 0.95rem;
+    background: #FFF9F9;
+}
+
+.form-control:focus {
+    border-color: var(--old-rose);
+    box-shadow: 0 0 0 3px rgba(219, 127, 142, 0.22);
+}
+
+.form-label {
+    font-family: var(--font-hand);
+    font-size: 1rem;
+}
+
+/* ========== ПОДВАЛ ========== */
+footer {
+    background: linear-gradient(180deg, #6B4A52 0%, #4A353C 100%);
+    color: white;
+    padding: 1.7rem 0;
+    margin-top: 3rem;
+    border-top: 4px solid var(--old-rose);
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.35);
+}
+
+footer a {
+    color: var(--soft-blush);
+}
+
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    font-size: 1.1rem;
+}
+
+.breadcrumb-item a {
+    color: var(--pink-dark);
+}
+
+.container {
+    max-width: 1100px;
+}
+
+/* Адаптив */
+@media (max-width: 1130px) {
+    body > .container {
+        width: calc(100% - 24px);
+    }
+}
+
+@media (max-width: 768px) {
+    body > .container {
+        padding: 1.3rem 1rem !important;
+        margin: 12px auto;
+    }
+    .hero-title {
+        font-size: 2rem;
+    }
+    .hero-section {
+        margin: 12px;
+    }
+    .hero-section .row {
+        padding: 1.3rem 1.1rem 1.5rem;
+    }
+    .hero-section::after {
+        display: none;
+    }
+    .product-card .card-img-top {
+        height: 160px;
+    }
+    .product-card::after {
+        display: none;
+    }
+}
